@@ -1,0 +1,9 @@
+<launch>
+  <node name="maze_gen_node" pkg="traj_2d_datagen" type="maze_generation.py" output="screen" />
+
+  <node name="map_server" pkg="map_server" type="map_server" args="$(find traj_2d_datagen)/data/map_ros/place_holder.yaml" />
+
+  <node pkg="rviz" type="rviz" name="rviz"
+    args="-d $(find traj_2d_datagen)/rviz/map_gen_viz.rviz"/>
+
+</launch>

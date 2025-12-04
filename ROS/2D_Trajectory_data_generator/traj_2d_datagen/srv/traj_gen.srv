@@ -1,0 +1,4 @@
+std_msgs/Int32 num_map # number of maps
+std_msgs/Int32 num_traj # number of trajectories per map   
+---
+bool success

@@ -1,0 +1,24 @@
+<launch>
+
+  ### Custom Planner server:
+  <node pkg="diffusion_2d_planner" name="diffusion_2d_planner_server" 
+    type="diffusion_2d_planner_server.py" output="screen">
+  </node>
+
+  
+  ### Map server with premade map
+  
+  <arg name="map_file" default="$(find diffusion_2d_planner)/maps/maze_0.yaml"/>
+  <node pkg="map_server" name="map_server" type="map_server" args="$(arg map_file)" >
+     <param name="frame_id" value="map" />
+  </node>
+  
+
+ 
+  ### RViz visualisation
+  <node name="rviz" pkg="rviz" type="rviz"
+      args="-d $(find diffusion_2d_planner)/rviz/planner_vis.rviz"
+      output="screen"/>
+  
+
+</launch>
